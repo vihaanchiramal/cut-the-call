@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut the Call</title>
+<meta name="description" content="A safe place to practise spotting scams before they call. Free, for the whole family.">
+<meta property="og:title" content="Cut the Call: practise spotting scams">
+<meta property="og:description" content="Short, safe practice stories for the whole family. No login.">
+<meta name="theme-color" content="#FAF5EA">
+<style>
+:root{
+  --cream:#FAF5EA; --paper:#FFFDF8; --ink:#1F2E2F; --soft:#4A5A5A; --line:#D9D0BC;
+  --teal:#1D5F5B; --teal-deep:#143F3E; --sage:#DDE9DE; --clay:#9A4022; --amber:#F6DFB0;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Kannada","Noto Sans Devanagari","Nirmala UI",sans-serif;
+}
+html{font-size:19px;-webkit-text-size-adjust:100%}
+html[data-size="1"]{font-size:22px}
+html[data-size="2"]{font-size:26px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1rem/1.55 var(--font);overflow-wrap:break-word}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+h1,h2,p,ol,ul,dl,dd{margin:0}
+h1{font-size:1.6rem;line-height:1.2;font-weight:750;letter-spacing:-.015em;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:1.1rem;line-height:1.3;font-weight:700}
+button,input{font:inherit;color:inherit}
+a{color:var(--teal);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+
+/* top bar: fixed px so it always fits; never below 18px */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;min-height:64px;margin-bottom:1.5rem;font-size:18px;border-bottom:1px solid var(--line)}
+.bar .nav,.bar .sizes{display:flex}
+.bar .nav{margin-left:-8px}
+.bar button{min-height:56px;min-width:48px;padding:0 8px;border:0;background:none;font-weight:600;cursor:pointer}
+.bar .sizes button{color:var(--soft)}
+.bar .sizes button[aria-pressed="true"]{color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+.bar .name{font-weight:700;padding-left:8px;font-size:20px}
+.screen{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem}
+.lead{color:var(--soft)}
+.stack{display:grid;gap:.7rem}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:60px;padding:.7rem 1rem;border:1.5px solid transparent;border-radius:8px;font-weight:650;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background .12s}
+.btn svg{flex:none;width:1.2em;height:1.2em}
+.main{background:var(--teal);color:#fff}.main:hover,.main:active{background:var(--teal-deep)}
+.plain{background:var(--paper);border-color:var(--teal);color:var(--teal-deep)}.plain:hover,.plain:active{background:var(--sage)}
+.clay{background:var(--clay);color:#fff}
+.quiet{background:none;border-color:var(--clay);color:var(--clay)}.quiet:hover,.quiet:active{background:#F7E9DA}
+.link{min-height:56px;padding:.4rem 0;background:none;border:0;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;justify-self:start;text-align:left}
+
+/* lists of destinations */
+.home{display:grid;gap:2rem}
+.hero{display:grid;gap:1.1rem;align-content:start}
+.hero h1{font-size:1.9rem;line-height:1.15}
+.side{display:grid;gap:1.4rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.panel h2{font-size:1rem;padding:.9rem 1rem .2rem}
+.panel.urgent{border-color:var(--clay)}.panel.urgent h2{color:var(--clay)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;min-height:72px;padding:.85rem 1rem;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+.row:first-child,h2+.row{border-top:0}
+.row:hover,.row:active{background:#F4EEDF}
+.row:focus-visible{outline-offset:-3px}
+.row strong{display:block;font-weight:650;line-height:1.3}
+.row small{display:block;font-size:max(18px,.95rem);line-height:1.4;color:var(--soft);margin-top:.15rem}
+.row span{min-width:0}
+.row svg{flex:none;width:1.1em;height:1.1em;color:var(--soft)}
+
+.group{display:grid;gap:.6rem;margin-top:.5rem}
+
+.prog p{font-weight:600;color:var(--soft);font-size:max(18px,.95rem)}
+.prog div{height:4px;background:var(--line);margin-top:8px}
+.prog div i{display:block;height:100%;background:var(--teal)}
+
+/* the simulated call or message */
+.call{background:var(--paper);border:1px solid var(--teal-deep);border-radius:10px;overflow:hidden}
+.call header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;background:var(--teal-deep);color:#fff;padding:.7rem 1rem;font-weight:600;font-size:max(18px,.95rem)}
+.tag{color:var(--amber)}
+.caller{font-size:1.5rem;font-weight:700;line-height:1.25;padding:1.6rem 1rem}
+.talk{list-style:none;padding:0 1rem}
+.talk li{padding:.85rem 0;border-top:1px solid var(--line)}
+.talk li:first-child{border-top:0}
+.talk b{display:block;font-size:max(18px,.95rem);color:var(--teal);font-weight:650}
+.talk .me b{color:var(--soft)}
+
+.choice{justify-content:flex-start;text-align:left;background:var(--paper);border-color:#7F9891;color:var(--ink);min-height:72px;font-weight:600}
+.choice:hover,.choice:active{background:var(--sage);border-color:var(--teal)}
+.rows{list-style:none;padding:0;border-top:1px solid var(--line)}
+.rows li{padding:.85rem 0;border-bottom:1px solid var(--line)}
+.soon li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;color:var(--soft)}
+.soon strong{font-weight:500}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.6rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.steps>li::before{content:counter(s);font-weight:700;font-size:1.1rem;line-height:1.3;color:var(--teal)}
+.steps .btn{margin-top:.8rem}
+.note{border-left:4px solid var(--teal);background:#EEF1E6;padding:.9rem 1rem}
+.warn{border-left:4px solid var(--clay);background:#F8E8D2;padding:1rem;font-weight:650;color:#4F1F0E}
+.rule{background:var(--teal-deep);color:#fff;border-radius:10px;padding:2rem 1.3rem;font-size:1.6rem;line-height:1.25;font-weight:700}
+.rule:focus{outline:none}
+.src a{display:inline-block;padding:.5rem 0}
+label{font-weight:600;display:block;margin-bottom:.3rem}
+input{width:100%;min-height:60px;padding:.6rem .9rem;border:1.5px solid #6E807D;border-radius:8px;background:var(--paper)}
+.err{color:var(--clay);font-weight:600}.err:empty{display:none}
+.foot{border-top:1px solid var(--line);padding-top:1.1rem;margin-top:.4rem}
+#foot{margin-top:2.5rem;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--soft);font-size:18px;line-height:1.5}
+.count{font-weight:650;color:var(--teal)}
+.done{display:flex;align-items:center;gap:.3rem;color:var(--teal);font-weight:650;font-size:max(18px,.95rem);margin-top:.3rem}
+.row .done svg{color:var(--teal);width:1.2em;height:1.2em}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.1rem .75rem;min-width:0}
+.sheet-title{font-size:1.4rem;line-height:1.2}
+.sheet h3{margin:1.2rem 0 .3rem;font-size:1.05rem;color:var(--teal)}
+.sheet ul{margin:0;padding-left:1.2rem}.sheet li{margin:.4rem 0;line-height:1.4}
+.sheet-help{margin-top:1.3rem;padding:.7rem .6rem;border:2px solid var(--clay);border-radius:8px}
+.sheet-family{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5rem;margin-top:1.4rem;font-weight:650}
+.sheet-family i{flex:1 1 9rem;border-bottom:1.5px solid var(--ink);height:1.6rem}
+.sheet-name{margin-top:1rem;color:var(--soft)}
+@media (min-width:900px){
+  body[data-page="home"] .wrap{max-width:1040px}
+  .home{grid-template-columns:1fr 1fr;gap:4rem;padding-top:2rem}
+  .hero h1{font-size:2.7rem}.hero .btn{justify-self:start;width:auto;padding-inline:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:12mm}
+@media print{
+  html,html[data-size]{font-size:13pt!important}
+  body{background:#fff}.wrap{max-width:none!important;padding:0}
+  .bar,#foot,.noprint{display:none!important}
+  .sheet{border:0;padding:0}.sheet-title{font-size:25pt;margin-bottom:3mm}
+  .cols{columns:2;column-gap:9mm}.cols section{break-inside:avoid;padding-bottom:3.5mm}
+  .sheet h3{margin:0 0 1mm;font-size:14pt;border-bottom:1px solid var(--teal)}
+  .sheet li{margin:1.6mm 0;line-height:1.32;break-inside:avoid}.sheet ul{padding-left:5mm}
+  .sheet-help{margin-top:3mm;font-size:15pt}.sheet-family{font-size:14pt;margin-top:7mm}.sheet-name{font-size:11pt;margin-top:5mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><header id="bar" class="bar"></header><main id="app"></main><footer id="foot"></footer></div>
+<noscript><p style="padding:16px">This app needs JavaScript. If you have lost money to a scam, call 1930 now.</p></noscript>
+
+<script>
+/* ============================================================
+   1. SETTINGS: change these first
+   ============================================================ */
+const CONFIG = {
+  appName: "Cut the Call", // shown everywhere in the app; if you rename it, also change the two titles at the top of this file
+  appUrl: "",              // your web address once it is online, e.g. "https://example.netlify.app"
+  helpline: "1930",
+  reportUrl: "https://cybercrime.gov.in",
+  defaultLang: "en"
+};
+
+/* Set complete:true only when that language's CONTENT below is fully
+   translated. A language button appears when two or more are complete. */
+const LANGS = {
+  en: { label: "English", complete: true },
+  kn: { label: "ಕನ್ನಡ", complete: false },
+  hi: { label: "हिन्दी", complete: false }
+};
+
+/* ============================================================
+   2. WORDS: every sentence people see is in here.
+      To translate: copy the whole "en" block to "kn" or "hi".
+      {name}, {n} and similar get filled in by the app.
+      To add a story: copy one in "stories" and give it a new id.
+      A category can hold as many stories as you like.
+   ============================================================ */
+const CONTENT = {
+en: {
+  ui: {
+    back: "Back", home: "Home", textSize: "Text size", sizeNames: ["Normal text", "Larger text", "Largest text"],
+    language: "Language",
+    pitch: "A safe place to practise spotting scams before they call",
+    homeLead: "{n} short stories for the whole family. No login, no timer, no marks.",
+    urgentTitle: "Need help now?", moreTitle: "Family and friends",
+    nowSub: "What to do during a suspicious call or message", scammedSub: "Steps to take if you paid or shared details",
+    familySub: "Save a number you can reach in one tap", shareSub: "Send this app to someone you care about",
+    footer: "A free learning tool. This is not a government or bank service. If you have lost money to a scam, call 1930.",
+    start: "Start a story",
+    now: "Is this happening right now?", scammed: "I've been scammed",
+    family: "Call my family", callName: "Call {name}", changeFamily: "Change family number",
+    share: "Share on WhatsApp",
+    shareText: "I found a safe place to practise spotting scams before they call. The stories take about 2 minutes each: {app} {url}",
+    shareRule: "One rule to remember: {rule} Practise more here: {app} {url}",
+    hubTitle: "Pick a story", hubLead: "About 2 minutes each. Most of these are scams, but a few are real. See if you can tell.",
+    soonTitle: "More on the way", soon: "Coming soon",
+    practice: "Practice story", stepOf: "Step {n} of 5",
+    next: "Continue", choiceTitle: "What would you do?", choiceLead: "There are no marks. Choose what you'd really do.",
+    rewind: "Rewind and try a different move", other: "See what the other choices do", restart: "Go back to the first choice",
+    toRule: "One rule to remember", nextStory: "Next story", trickyTitle: "The tricky ones", trickyHead: "Want a real challenge?",
+    trickySub: "{n} harder stories where every choice sounds sensible",
+    trickyLead: "Take your time. Every choice here sounds sensible, some callers know a lot about you, and not everything is a scam.",
+    done: "Done", doneCount: "{n} of {total} finished", clearTicks: "Clear all ticks",
+    rulesRow: "Rules for the fridge", rulesSub: "All {n} rules on one page, ready to print",
+    toTricky: "Try the tricky ones", allTricky: "All tricky stories", another: "All stories", shareRuleBtn: "Share this rule on WhatsApp",
+    sources: "Where this comes from", checked: "Last checked: {date}",
+    you: "You"
+  },
+  family: {
+    title: "Add a family number", lead: "Choose someone who usually answers. We'll put a button on the home screen that calls them.",
+    name: "Their name", number: "Their phone number", save: "Save this number", remove: "Delete this number",
+    privacy: "This is saved only on this phone. It isn't sent to us or anyone else.",
+    noSave: "This phone wouldn't let us save the number. The button will work until you close this page.",
+    badName: "Type a name, such as Asha.", badNumber: "Type the full phone number, using digits only. For example, 10 digits for a mobile.",
+    call: "Call {name} now"
+  },
+  rules: {
+    title: "Rules for the fridge", lead: "One rule from every story. Print it and put it where everyone will see it.",
+    print: "Print this page", noPrint: "If nothing happens, open this page in your phone's main browser, such as Chrome or Safari, and use Print from its menu.",
+    sheetTitle: "Stay safe from scams", helpTitle: "Lost money or shared details?",
+    help: "Call 1930 at once, then your bank. Report it at cybercrime.gov.in.",
+    family: "Not sure? Call family first:"
+  },
+  now: {
+    title: "Stop. You can hang up right now.",
+    lead: "You don't need anyone's permission to end a call.",
+    steps: [
+      ["Hang up", "Even if they say you can't. Even in the middle of a sentence."],
+      ["Don't pay or share anything", "No money, OTP, PIN or card details. Don't install any app or share your screen."],
+      ["Call someone you trust", "Tell them what happened, even if you were told to keep it secret."]
+    ],
+    paid: "I've already paid or shared details",
+    unsure: "Worried it might be real? Hang up first. Then find the official number yourself and call it."
+  },
+  help: {
+    title: "You've been scammed. Here's what to do.",
+    lead: "This can happen to anyone. Start with step 1 now, because acting quickly matters.",
+    steps: [
+      ["Call 1930", "This is the National Cyber Crime Helpline.", "helpline"],
+      ["Tell your bank", "Ask them to block the payment and secure your account. Use the number on your card or in your bank's app.", ""],
+      ["Report it online", "File a report on the government's cybercrime website.", "report"],
+      ["Save the proof", "Keep screenshots, phone numbers, messages and transaction IDs. Don't delete the chat.", ""]
+    ],
+    callHelpline: "Call {n}", openReport: "Open cybercrime.gov.in",
+    recover: "Never pay anyone who promises to get your lost money back. That is another scam."
+  },
+  /* story groups, in the order shown. Genuine messages sit among the scams on purpose. */
+  categories: {
+    arrest: "Police and official calls", upi: "UPI and QR payments", bank: "Bank and KYC",
+    parcel: "Parcels and deliveries", jobs: "Jobs and easy money"
+  },
+  stories: [
+    {
+      id: "digital-arrest", category: "arrest", ready: true,
+      title: "The video call from the \"police\"",
+      teaser: "A man in uniform says you're under arrest, and wants money to clear your name.",
+      scene: {
+        type: "call",
+        heading: "Your phone is ringing",
+        setup: "It's 11 in the morning. Your chai is still hot. An unknown number is video calling you.",
+        caller: "Unknown number", status: "Incoming video call", answer: "Answer the call", onCall: "Video call",
+        liveHeading: "\"You are under digital arrest\"",
+        narration: "A man in uniform appears. He sounds official, and he doesn't like being interrupted.",
+        lines: [
+          ["Inspector Vikram", "I am calling from Crime Branch. A parcel in your name was stopped. There are illegal items inside."],
+          ["me", "But I haven't sent any parcel."],
+          ["Inspector Vikram", "Your ID is linked to it. You are now under digital arrest. Do not switch off this video."],
+          ["Inspector Vikram", "Do not tell your family. This is a secret case."],
+          ["Inspector Vikram", "Move ₹50,000 to our safe account for checking. If you are innocent, you will get it back in one hour."]
+        ]
+      },
+      choices: [
+        {
+          id: "explain", label: "Stay on the call and explain that I'm innocent", best: false,
+          title: "You explain. He \"investigates\".",
+          text: [
+            "You tell the truth, politely, for forty minutes. Sadly, he isn't listening for the truth. He's listening for your bank's name, who else is at home and how worried you sound.",
+            "The longer you stay, the harder it feels to leave. But you can hang up in the middle of his sentence. It isn't rude. He's a fake policeman. His feelings will recover."
+          ]
+        },
+        {
+          id: "hang-up", label: "Hang up, then call someone I trust", best: true,
+          title: "Click. Case closed.",
+          text: [
+            "The screen goes quiet. No police jeep arrives. Your chai is still warm.",
+            "You ring your family. They say, \"Digital arrest? Is that even a thing?\" It isn't.",
+            "To be extra sure, you look up your local police station's number yourself and call. They have never heard of Inspector Vikram."
+          ]
+        },
+        {
+          id: "pay", label: "Send the ₹50,000 and clear my name", best: false,
+          title: "The checking needs more checking",
+          text: [
+            "The money goes. Ten minutes later, Inspector Vikram discovers a second case. That one costs ₹80,000. Funny how justice keeps arriving as a payment request.",
+            "People don't choose this because they're foolish. They choose it because a man in uniform is frightening them, and he has rehearsed.",
+            "If this ever happens for real, stop paying, hang up and call 1930 straight away."
+          ]
+        }
+      ],
+      trickButton: "See the trick he used",
+      trick: {
+        title: "The trick: scare you, rush you, get you alone",
+        intro: "Apparently the police now need your savings in order to investigate your parcel.",
+        points: [
+          ["Fake authority", "A uniform and a stern voice make us obey. Both are available to anyone with a costume shop nearby."],
+          ["Fake urgency", "Everything must happen now, because five quiet minutes would ruin his whole day."],
+          ["Forced secrecy", "\"Don't tell your family\" is the biggest clue. Your family would ask, \"Who is this man?\""]
+        ],
+        fact: "India's cybercrime centre, I4C, has said that police, CBI, customs, ED and judges do not arrest people on video calls."
+      },
+      rule: "Nobody can arrest you on a video call, so hang up.",
+      ruleNote: "Still unsure? Hang up first, then find the police station's number yourself and call.",
+      sources: [
+        ["Government alert on \"digital arrest\" (PIB)", "https://pib.gov.in/PressReleasePage.aspx?PRID=2020570"],
+        ["I4C advisory, reported by Deccan Herald", "https://deccanherald.com/india/amid-rise-in-digital-arrest-cases-indian-cyber-crime-coordination-centre-issues-advisory-for-citizens-3221509"]
+      ],
+      checked: "26 December 2026"
+    },
+    {
+      id: "relative-custody", category: "arrest", ready: true,
+      title: "The call about your nephew",
+      teaser: "He's in trouble, says the caller, and it can all be settled quietly.",
+      scene: {
+        type: "call", heading: "Your phone is ringing",
+        setup: "It's 9 at night. You've just finished dinner. An unknown number is calling.",
+        caller: "Unknown number", status: "Incoming call", answer: "Answer the call", onCall: "Phone call",
+        liveHeading: "\"Your nephew is in our custody\"",
+        narration: "The man says he's calling from a police station. Someone is crying in the background.",
+        lines: [
+          ["Officer Mohan", "Your nephew Rohan has been caught in an accident case. He is with us now."],
+          ["me", "Is he all right? Can I talk to him?"],
+          ["Crying voice", "Please help me. Please."],
+          ["Officer Mohan", "Send ₹40,000 now and we will settle it quietly. Otherwise he goes to jail tonight."],
+          ["Officer Mohan", "Do not cut the call to check with anyone."]
+        ]
+      },
+      choices: [
+        { id: "call-him", label: "Hang up and call my nephew myself", best: true,
+          title: "Rohan is at home, watching cricket",
+          text: [
+            "He picks up on the fourth ring. He has not been in an accident. He has not even left the sofa.",
+            "If he hadn't answered, you could have called his parents or a friend. A real emergency can survive a five-minute check. This one couldn't, which tells you everything."
+          ] },
+        { id: "test-voice", label: "Ask to talk to him for longer, to be sure it's his voice", best: false,
+          title: "The line is suddenly very bad",
+          text: [
+            "The crying gets louder, the words get fewer, and the phone goes back to the officer. Strange, because the line was perfect when he was discussing money.",
+            "A crying voice is hard to recognise, and voices can now be copied with a computer. So don't test him on their call. Hang up and ring the number you already have for him."
+          ] },
+        { id: "pay", label: "Send the ₹40,000 to keep him safe", best: false,
+          title: "It wasn't settled after all",
+          text: [
+            "The money goes. Then the other driver needs treatment. Then there's paperwork. The case grows every time you pay.",
+            "You paid because you love your family. That's exactly what he was counting on, and it's nothing to be ashamed of.",
+            "If this ever happens for real, stop paying, call your family and then call 1930."
+          ] }
+      ],
+      trickButton: "See the trick he used",
+      trick: {
+        title: "The trick: frighten you about someone you love",
+        intro: "He needed only one thing to work: that you wouldn't make one phone call.",
+        points: [
+          ["Fear for family", "When someone we love is in danger, we act first and think later. He knows that."],
+          ["Fake proof", "Crying sounds real, but it proves nothing. Anyone can cry on a phone."],
+          ["No checking allowed", "\"Do not cut the call\" really means \"please don't find out\"."]
+        ],
+        fact: "The Home Ministry has warned that fraudsters sometimes claim a family member is in custody, then demand money to settle the case."
+      },
+      rule: "If a call frightens you about family, cut it and ring them yourself.",
+      ruleNote: "Use the number already saved in your phone, never one the caller gives you.",
+      sources: [["Government alert on fake police calls (PIB)", "https://pib.gov.in/PressReleasePage.aspx?PRID=2020570"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "sofa-buyer", category: "upi", ready: true,
+      title: "The very keen sofa buyer",
+      teaser: "He'll pay the full price without seeing it. Just scan his code.",
+      scene: {
+        type: "message", label: "Chat", heading: "Someone wants your sofa",
+        setup: "You've put your old sofa up for sale online. Within ten minutes, you have a buyer.",
+        lines: [
+          ["Arjun (buyer)", "Hello, I like your sofa. I will pay the full ₹8,000. No bargaining."],
+          ["me", "Good. When will you come and see it?"],
+          ["Arjun (buyer)", "No need. My driver will collect it. I'm sending you a QR code. Scan it, enter your UPI PIN and you will receive ₹8,000."],
+          ["Arjun (buyer)", "Please hurry. The code expires in 5 minutes."]
+        ]
+      },
+      choices: [
+        { id: "scan", label: "Scan the code and enter my PIN to get the money", best: false,
+          title: "The ₹8,000 went the other way",
+          text: [
+            "The payment works perfectly. Unfortunately, it was a payment from you to him. You still have the sofa, at least.",
+            "It's an easy mistake, because he said \"receive\" so confidently. But scanning a code and entering your PIN sends money out. It never brings money in.",
+            "If this happens for real, call 1930 and your bank straight away."
+          ] },
+        { id: "small-test", label: "Try it with a ₹10 code first, to be safe", best: false,
+          title: "The test goes suspiciously well",
+          text: [
+            "You scan the ₹10 code. A moment later, he sends you ₹20. It seems to work!",
+            "That ₹20 is his advertising budget. Now you trust the next code, which is for ₹8,000 and only goes one way.",
+            "A small test can't prove that a person is honest. It only proves that he's patient."
+          ] },
+        { id: "own-id", label: "Ask him to pay to my own UPI ID instead", best: true,
+          title: "The keen buyer loses interest",
+          text: [
+            "\"My app only works with QR codes,\" he says. Then his battery dies. Then he disappears, along with his driver.",
+            "A real buyer can pay to your UPI ID or scan your QR code. You don't have to scan anything or enter your PIN to be paid."
+          ] }
+      ],
+      trickButton: "See the trick he used",
+      trick: {
+        title: "The trick: make paying look like receiving",
+        intro: "A buyer who doesn't bargain or look at the sofa? In India? That was the first clue.",
+        points: [
+          ["Switched words", "He says \"receive\" while the code says \"pay\". Read your screen before you believe him."],
+          ["Too good to question", "Full price and no bargaining keeps you happy, and happy people check less."],
+          ["Fake deadline", "The code \"expires\" so that you scan first and think afterwards."]
+        ],
+        fact: "NPCI, which runs UPI, says you scan a QR code only to pay, and that you don't need your UPI PIN to receive money."
+      },
+      rule: "You never need to scan a code or enter your PIN to receive money.",
+      ruleNote: "To be paid, share your UPI ID or show your own QR code. The other person does the scanning.",
+      sources: [["UPI Safety Shield (NPCI)", "https://npci.org.in/what-we-do/upi/upi-safety-shield"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "wrong-transfer", category: "upi", ready: true,
+      title: "The money sent by mistake",
+      teaser: "A stranger says he sent you ₹5,000. He'd like it back, quickly.",
+      scene: {
+        type: "call", heading: "Your phone is ringing",
+        setup: "A message says ₹5,000 has been added to your account. One minute later, an unknown number calls.",
+        caller: "Unknown number", status: "Incoming call", answer: "Answer the call", onCall: "Phone call",
+        liveHeading: "\"I sent you money by mistake\"",
+        narration: "The caller sounds polite, worried and close to tears.",
+        lines: [
+          ["Ramesh", "I am so sorry. I sent ₹5,000 to your number by mistake. You must have got the message."],
+          ["me", "Yes, I did get a message."],
+          ["Ramesh", "Thank you! It was for my mother's hospital bill. Please send it back to this number."],
+          ["Ramesh", "Please do it now. The hospital is waiting."]
+        ]
+      },
+      choices: [
+        { id: "send", label: "Send it back. The poor man needs it", best: false,
+          title: "You returned money that never came",
+          text: [
+            "You send ₹5,000. Later, you look at your account and find that nothing had ever arrived. The message was fake, and the money you sent was your own.",
+            "You were being kind, and there's nothing wrong with that. He simply used your kindness as a payment method.",
+            "If this happens for real, call 1930 and your bank straight away."
+          ] },
+        { id: "check", label: "Open my bank's app and check my balance first", best: true,
+          title: "There is no ₹5,000",
+          text: [
+            "Your balance hasn't changed. The message came from an ordinary mobile number, not from your bank.",
+            "You tell Ramesh. He hangs up without asking about any hospital.",
+            "If the money really had arrived, you still wouldn't need to send it yourself. Ask the caller to contact his bank, and tell yours too."
+          ] },
+        { id: "part", label: "Send ₹2,000 now and the rest later", best: false,
+          title: "A 60% discount on being cheated",
+          text: [
+            "It feels like a careful choice. But the message was fake, so even ₹2,000 is your own money.",
+            "Paying a little also tells him that you can be persuaded. He'll call again about the rest, and the hospital will still be waiting."
+          ] }
+      ],
+      trickButton: "See the trick he used",
+      trick: {
+        title: "The trick: borrow your good nature",
+        intro: "He didn't ask for your money. He asked for \"his\" money. That was the clever part.",
+        points: [
+          ["Fake message", "Anyone can type a message that looks like a bank alert. Only your account shows the truth."],
+          ["Guilt", "A sick mother makes checking feel rude. Checking is never rude."],
+          ["Hurry", "If you wait five minutes, you'll look at your balance. He can't allow that."]
+        ],
+        fact: "Sometimes a scammer really does send a small amount, then sends a request for a much bigger one. SBI's advice is to check the amount and the name before approving any payment, and to contact your bank if you have doubts."
+      },
+      rule: "A message isn't money. Check your balance before you believe it.",
+      ruleNote: "If money really did come by mistake, let the banks sort it out.",
+      sources: [
+        ["SBI's caution on \"mistaken\" transfers (Outlook Money)", "https://www.outlookmoney.com/news/jumped-deposit-scam-sbi-cautions-upi-users-about-fraud-risks"],
+        ["What to do about a mistaken transfer (PhonePe)", "https://www.phonepe.com/blog/trust-and-safety/jumped-deposit-scams-know-when-to-enter-your-upi-pin/"]
+      ],
+      checked: "26 December 2026"
+    },
+    {
+      id: "kyc-link", category: "bank", ready: true,
+      title: "The account that closes today",
+      teaser: "Update your KYC in the next hour, or else. There's a helpful link.",
+      scene: {
+        type: "message", label: "New message", heading: "A message arrives",
+        setup: "You're on your way to the market when your phone buzzes.",
+        lines: [["Unknown number", "Dear customer, your Nimbu Bank account will be BLOCKED today. KYC not updated. Update within 1 hour: nimbu-kyc.example"]]
+      },
+      choices: [
+        { id: "reply-call", label: "Call the number that sent it and ask if it's real", best: false,
+          title: "The scammer confirms he isn't a scammer",
+          text: [
+            "A very polite man assures you that the message is genuine. He would know, because he wrote it.",
+            "Checking was the right idea. It just has to be with someone other than the person you're checking on."
+          ] },
+        { id: "own-number", label: "Call my bank on the number printed on my card", best: true,
+          title: "The bank has no idea what you're talking about",
+          text: [
+            "Your account is fine. Nobody is blocking it today, and nobody at the bank sent that message.",
+            "The whole check took a few minutes. You still made it to the market before the good tomatoes went."
+          ] },
+        { id: "tap", label: "Tap the link and update my details quickly", best: false,
+          title: "A very convincing page",
+          text: [
+            "The page looks just like your bank's. It asks for your card number, your PIN and then an OTP. With those three things, someone else can use your account.",
+            "It fools careful people too, because the page is a copy and the clock is ticking.",
+            "If you've done this for real, call your bank and 1930 straight away."
+          ] }
+      ],
+      trickButton: "See the trick they used",
+      trick: {
+        title: "The trick: a scary deadline and an easy link",
+        intro: "Banks take weeks to post a cheque book, but this one needs you within the hour.",
+        points: [
+          ["Threat", "\"BLOCKED today\" is meant to frighten you into acting before you check."],
+          ["Easy way out", "The link sits right there, looking like the solution. It's actually the trap."],
+          ["Borrowed name", "Anyone can type a bank's name in a message. It proves nothing."]
+        ],
+        fact: "RBI's advice: if anyone asks you to update your KYC, contact your bank directly, and don't click on unverified links."
+      },
+      rule: "If a message rushes you about KYC, contact your bank yourself.",
+      ruleNote: "Use the number on your card, your bank's own app, or your branch. Never use the link or number in the message.",
+      sources: [["RBI warning about KYC fraud", "https://www.rbi.org.in/scripts/bs_pressreleasedisplay.aspx?prid=57244"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "bank-message", category: "bank", ready: true,
+      title: "The message from the bank",
+      teaser: "₹1,250 has left your account, and you don't remember spending it.",
+      scene: {
+        type: "message", label: "New message",
+        heading: "A message arrives",
+        setup: "You're watching TV when your phone buzzes. You don't remember spending ₹1,250.",
+        lines: [["Nimbu Bank", "₹1,250 debited from your a/c ending 042 at RAJU STORES today. Not you? Call the number on the back of your card."]]
+      },
+      choices: [
+        {
+          id: "ignore", label: "Ignore it. Everything is a scam these days", best: false,
+          title: "This one was actually real",
+          text: [
+            "Being careful is a good habit, but this message was genuine.",
+            "No harm done today. Still, these alerts are how you'd notice if someone really did take your money. They deserve a quick look."
+          ]
+        },
+        {
+          id: "search", label: "Search online for the bank's number and call it", best: false,
+          title: "Good idea, risky phone book",
+          text: [
+            "Checking with the bank is right. But scammers put fake customer care numbers online, and they are wonderfully helpful. They'd just like your PIN first.",
+            "Use the number on the back of your card, or the one inside your bank's own app."
+          ]
+        },
+        {
+          id: "check", label: "Open my bank's app myself and check", best: true,
+          title: "Mystery solved",
+          text: [
+            "The app shows the same ₹1,250 at Raju Stores. The message was real.",
+            "It turns out someone at home bought the groceries and forgot to mention it."
+          ]
+        }
+      ],
+      trickButton: "See why it was real",
+      trick: {
+        title: "No trick this time",
+        intro: "Not every message is out to get you. This one had some good signs:",
+        points: [
+          ["It didn't ask for secrets", "No OTP, PIN or password."],
+          ["It had no link to tap", "It pointed you to your own card instead."],
+          ["It didn't rush you", "No \"act in 10 minutes or else\"."]
+        ],
+        fact: "A clever scammer can copy all of this. That's why you check for yourself and don't guess. If a payment isn't yours, tell your bank immediately."
+      },
+      rule: "Don't guess if a bank message is real. Check in your bank's own app.",
+      ruleNote: "No app? Call the number on the back of your card, or visit your branch.",
+      sources: [["RBI: report payments that aren't yours", "https://www.rbi.org.in/Commonperson/english/Scripts/SMSLimitedliability.aspx"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "customer-care", category: "bank", ready: true,
+      title: "The helpful man from customer care",
+      teaser: "Your card has a problem. He can fix it from his side.",
+      scene: {
+        type: "call", heading: "Your phone is ringing",
+        setup: "It's a quiet afternoon. The caller says he's from your bank.",
+        caller: "Unknown number", status: "Incoming call", answer: "Answer the call", onCall: "Phone call",
+        liveHeading: "\"I'm calling to help you\"",
+        narration: "He knows your name, and he is extremely patient.",
+        lines: [
+          ["Karthik, customer care", "Good afternoon. I'm calling from Nimbu Bank. Your debit card will stop working tonight."],
+          ["me", "Oh no. What should I do?"],
+          ["Karthik, customer care", "Don't worry, I will fix it. Please install a small support app so that I can see your screen."],
+          ["Karthik, customer care", "You will also get an OTP. Just read it out to me."]
+        ]
+      },
+      choices: [
+        { id: "cut", label: "Cut the call and ring my bank myself", best: true,
+          title: "The card was never broken",
+          text: [
+            "You call the number on the back of your card. Your card is working. There is no Karthik with a support app.",
+            "He was patient, polite and very well prepared. Those are fine qualities, but they aren't proof of a job at a bank."
+          ] },
+        { id: "install", label: "Install the app. He's only trying to help", best: false,
+          title: "Now there are two people using your phone",
+          text: [
+            "The app shows him everything on your screen: your messages, your OTPs and your bank app when you open it.",
+            "He sounded kind, so trusting him felt natural. Sounding kind is most of his job.",
+            "If you've done this for real, switch off your internet, remove the app, then use another phone to call your bank and 1930."
+          ] },
+        { id: "otp-only", label: "Refuse the app, but read him the OTP", best: false,
+          title: "Half safe is not quite safe",
+          text: [
+            "Good instinct about the app. But an OTP is like a signature. Reading it out can approve a payment or let someone into your account.",
+            "He says it's to \"cancel the block\". The message with the OTP usually says what it's really for."
+          ] }
+      ],
+      trickButton: "See the trick he used",
+      trick: {
+        title: "The trick: create a problem, then offer to fix it",
+        intro: "Think about the last time customer care called you first, and quickly.",
+        points: [
+          ["Invented problem", "Your card was fine until he said it wasn't."],
+          ["Friendly helper", "It's hard to say no to someone who is being so nice about it."],
+          ["Small steps", "One app, then one number. Each step feels harmless on its own."]
+        ],
+        fact: "RBI tells customers not to share PINs, passwords or OTPs with anyone, and warns about callers who get people to install unverified apps."
+      },
+      rule: "Your bank doesn't need your OTP or a look at your screen.",
+      ruleNote: "Anyone who asks for either isn't helping you. Cut the call and ring your bank yourself.",
+      sources: [["RBI warning about KYC fraud", "https://www.rbi.org.in/scripts/bs_pressreleasedisplay.aspx?prid=57244"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "kyc-reminder", category: "bank", ready: true,
+      title: "The KYC reminder",
+      teaser: "Your KYC is due by 31 March, says the message.",
+      scene: {
+        type: "message", label: "New message", heading: "Another KYC message",
+        setup: "It's January. This message appears while you're having breakfast.",
+        lines: [["Nimbu Bank", "Your KYC is due for update by 31 March. Please visit any Nimbu Bank branch or use our official app. We will never ask for your PIN or OTP."]]
+      },
+      choices: [
+        { id: "photos", label: "Reply with photos of my Aadhaar and PAN cards", best: false,
+          title: "Right message, risky reply",
+          text: [
+            "The reminder was genuine, but it never asked you to send documents in a reply.",
+            "Once photos of your ID cards are sent, you can't take them back. Hand them over only at your branch or through your bank's own app."
+          ] },
+        { id: "branch", label: "Ask at my branch the next time I'm nearby", best: true,
+          title: "It was real, and it could wait",
+          text: [
+            "The person at the counter checks. Yes, your KYC is due. You sort it out there.",
+            "The queue was longer than the work. Some things about banks are reliably genuine."
+          ] },
+        { id: "ignore", label: "Ignore it. KYC messages are always scams", best: false,
+          title: "Not this time",
+          text: [
+            "It's a sensible reflex, because so many of them are. But banks do have to update KYC from time to time, and ignoring a real reminder can cause trouble with your account later.",
+            "You don't have to trust the message. Just ask your bank."
+          ] }
+      ],
+      trickButton: "See why it was real",
+      trick: {
+        title: "No trick this time",
+        intro: "Compare it with the scary KYC messages. This one was almost boring, which is a good sign.",
+        points: [
+          ["It gave you time", "Weeks, not one hour."],
+          ["It had no link", "It sent you to a branch or the bank's own app."],
+          ["It asked for nothing", "No PIN, no OTP and no photos of documents."]
+        ],
+        fact: "RBI requires banks to tell customers in advance when KYC is due, with at least three notices, including one by letter. A scammer can copy a calm message too, so still check with your bank."
+      },
+      rule: "A real reminder can wait while you check with your bank.",
+      ruleNote: "Go to your branch or open your bank's own app. Don't send documents in a reply.",
+      sources: [["RBI rules on KYC reminders", "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12866"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "parcel-fee", category: "parcel", ready: true,
+      title: "The parcel stuck over ₹25",
+      teaser: "Your address is incomplete. A tiny fee will fix it.",
+      scene: {
+        type: "message", label: "New message", heading: "A message arrives",
+        setup: "You're not sure if you're expecting a parcel. Someone in the house usually is.",
+        lines: [["Unknown number", "Your parcel could not be delivered. Address incomplete. Pay ₹25 within 12 hours or it will be returned: parcel-help.example"]]
+      },
+      choices: [
+        { id: "pay", label: "Pay it. It's only ₹25", best: false,
+          title: "It was never about the ₹25",
+          text: [
+            "The page asks for your card number, the code on the back and an OTP. That's a lot of paperwork for ₹25.",
+            "The small amount was there to stop you worrying. What they wanted was your card.",
+            "If you've done this for real, ask your bank to block the card, then call 1930."
+          ] },
+        { id: "address-only", label: "Don't pay, just fill in my address on the link", best: false,
+          title: "They thank you for the information",
+          text: [
+            "You kept your money, which is good. But now a stranger has your name, address and phone number, and knows that you reply.",
+            "The next call will sound much more convincing, because he'll know where you live. It's best not to open the link at all."
+          ] },
+        { id: "check-orders", label: "Ask at home and check our orders in the shop's app", best: true,
+          title: "There is no parcel",
+          text: [
+            "Nobody at home has ordered anything. Or so they say, a little too quickly.",
+            "You check the shop's app anyway, and nothing is stuck. You delete the message and keep your ₹25."
+          ] }
+      ],
+      trickButton: "See the trick they used",
+      trick: {
+        title: "The trick: a fee too small to worry about",
+        intro: "They know your phone number but not your address. For a delivery company, that's quite a gap.",
+        points: [
+          ["Tiny amount", "Nobody phones the family to discuss ₹25."],
+          ["Good guess", "Send this to thousands of people and many of them really will be waiting for a parcel."],
+          ["Deadline", "\"Within 12 hours\" pushes you to act before you ask around."]
+        ],
+        fact: "The government's fact-checkers have called messages like this fake, and say India Post doesn't send messages asking you to update your address through a link."
+      },
+      rule: "Don't use links in parcel messages. Check the shop's own app.",
+      ruleNote: "No app? Ask whoever placed the order, or call the shop on its official number.",
+      sources: [
+        ["Government debunks the fake parcel message (News On Air)", "https://www.newsonair.gov.in/govt-debunks-sms-from-india-post-asking-people-to-update-their-address"],
+        ["What the fact-check said (Digit)", "https://www.digit.in/news/general/india-post-update-address-scam-do-not-respond-to-fake-delivery-messages-or-else-you-might-lose-your-life-savings-tips-to-stay-safe.html"]
+      ],
+      checked: "26 December 2026"
+    },
+    {
+      id: "delivery-code", category: "parcel", ready: true,
+      title: "The delivery agent at the door",
+      teaser: "He's holding a box and asking for a code.",
+      scene: {
+        type: "message", label: "New message", heading: "The doorbell rings",
+        setup: "You ordered a mixer last week. A delivery agent is at the door with a box, and he asks for a code. You look at your phone.",
+        lines: [["Mango Mart", "Your order (mixer) is out for delivery. Delivery code: 4417. Share it with the delivery agent only when you receive your parcel."]]
+      },
+      choices: [
+        { id: "refuse", label: "Refuse. I never share codes with anyone", best: false,
+          title: "The mixer goes back to the warehouse",
+          text: [
+            "It's an excellent habit, and please keep it for anything to do with your bank. But this code was only for this delivery.",
+            "No harm done, except to tomorrow's chutney."
+          ] },
+        { id: "code-first", label: "Read out the code first, then ask for the parcel", best: false,
+          title: "It worked, but the order was wrong",
+          text: [
+            "He was honest, so you got your mixer. But giving the code is like signing for the parcel. It says you've already received it.",
+            "Take the parcel first, make sure it's yours, and then share the code."
+          ] },
+        { id: "parcel-first", label: "Check it's my order, take the parcel, then give the code", best: true,
+          title: "One mixer, safely delivered",
+          text: [
+            "The name on the box is yours, and so is the order in the app. You take the parcel, share the code and he leaves for the next house.",
+            "It was a completely ordinary delivery. They do still happen."
+          ] }
+      ],
+      trickButton: "See why it was real",
+      trick: {
+        title: "No trick this time",
+        intro: "Some shops use a delivery code to make sure the parcel reaches the right person. Here's why this one was fine:",
+        points: [
+          ["You were expecting it", "You had ordered a mixer, and the message said mixer."],
+          ["The message explained the code", "It said what the code was for and when to share it."],
+          ["He was there with the parcel", "He asked at your door, not over the phone."]
+        ],
+        fact: "Always read what a code is for. If the message mentions a payment, a login or your bank, don't share it with anyone, not even someone at your door."
+      },
+      rule: "Read what the code is for, and take the parcel before you share it.",
+      ruleNote: "Never read out a code over the phone, even to someone who says he's on the way.",
+      sources: [["How delivery codes work (Amazon Shipping India)", "https://shipping.amazon.in/blog/otp-secured-delivery"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "star-code", category: "parcel", ready: true,
+      title: "The code that starts with a star",
+      teaser: "Dial this short code to confirm your delivery. What could go wrong?",
+      scene: {
+        type: "call", heading: "Your phone is ringing",
+        setup: "You're in the middle of cooking. An unknown number is calling.",
+        caller: "Unknown number", status: "Incoming call", answer: "Answer the call", onCall: "Phone call",
+        liveHeading: "\"Please confirm your delivery\"",
+        narration: "He sounds busy, with traffic in the background, like any delivery person.",
+        lines: [
+          ["Delivery agent", "I have your parcel, but the address is not confirmed. It will go back today."],
+          ["me", "What do I need to do?"],
+          ["Delivery agent", "Very simple. I've sent you a code. It starts with star 21, then a phone number. Just dial it."],
+          ["Delivery agent", "Do it now, please. I'm standing on the road."]
+        ]
+      },
+      choices: [
+        { id: "cancel", label: "Tell him to cancel the parcel", best: false,
+          title: "Cancelling also needs the code",
+          text: [
+            "\"No problem,\" he says. \"To cancel, please dial the same code.\" It's a remarkably useful code.",
+            "Whatever you answer, he'll bring you back to it. You don't have to win the argument. You can just cut the call."
+          ] },
+        { id: "dial", label: "Dial the code so he can deliver it", best: false,
+          title: "Nothing seems to happen",
+          text: [
+            "That's the clever part. The code has quietly told your phone to send your calls to his number, including calls from your bank.",
+            "Most people have never heard of these codes, so it's easy to be caught out.",
+            "If you've done this for real, dial ##002# to cancel all call forwarding. Then call your bank and 1930."
+          ] },
+        { id: "cut", label: "Cut the call and check my orders myself", best: true,
+          title: "The parcel vanishes, because it never existed",
+          text: [
+            "You check your orders. Nothing is out for delivery today.",
+            "Meanwhile, your phone is still yours, your calls still reach you, and the food hasn't burnt."
+          ] }
+      ],
+      trickButton: "See the trick he used",
+      trick: {
+        title: "The trick: a harmless-looking code",
+        intro: "A man standing on your road, with your parcel, who has never thought of ringing the bell.",
+        points: [
+          ["Hidden purpose", "He called it a delivery code. It was really an instruction to forward your calls."],
+          ["Ordinary story", "Deliveries happen every day, so nothing sounds strange."],
+          ["Rushing you", "You're cooking, he's waiting, and nobody stops to ask what the code does."]
+        ],
+        fact: "I4C, the government's cybercrime centre, has warned people not to dial codes such as those starting with *21*, *61* or *67* when an unknown caller asks. Dialling ##002# cancels call forwarding."
+      },
+      rule: "Never dial a code that a stranger gives you.",
+      ruleNote: "A real delivery doesn't need you to dial anything. If you're unsure, check your order in the shop's own app.",
+      sources: [
+        ["I4C's warning on call forwarding (Asianet Newsable)", "https://newsable.asianetnews.com/india/cybercriminals-exploit-call-forwarding-for-financial-fraud-i4c-warns-articleshow-2bgh0ie"],
+        ["How the code scam works (Storyboard18)", "https://www.storyboard18.com/how-it-works/cybercrime-unit-warns-of-rising-ussd-call-forwarding-scam-targeting-bank-accounts-86755.htm"]
+      ],
+      checked: "26 December 2026"
+    },
+    {
+      id: "video-likes", category: "jobs", ready: true,
+      title: "₹200 for liking videos",
+      teaser: "Easy work from home, and they've already paid you once.",
+      scene: {
+        type: "message", label: "Chat", heading: "A job offer arrives",
+        setup: "A friendly message offers part-time work. You try it, and it actually pays.",
+        lines: [
+          ["Priya, HR team", "Hello! Work from home. Like 3 videos and earn ₹200."],
+          ["me", "Done. I liked all three."],
+          ["Priya, HR team", "Well done! ₹200 sent. You are now selected for premium tasks."],
+          ["Priya, HR team", "Deposit ₹5,000 today and receive ₹7,500 tonight. 30 members of our group have already earned."]
+        ]
+      },
+      choices: [
+        { id: "deposit", label: "Deposit ₹5,000. They paid me last time", best: false,
+          title: "Your ₹7,500 is almost ready",
+          text: [
+            "The screen shows a balance of ₹7,500. To withdraw it, you need to deposit ₹10,000. After that, there's a tax. The number on the screen keeps growing, and none of it is real.",
+            "The first ₹200 was real, which is why this works on sensible people. It was the bait.",
+            "If this happens for real, stop paying and call 1930. Don't pay more to get your money out."
+          ] },
+        { id: "leave", label: "Leave the group and block them", best: true,
+          title: "You retire undefeated",
+          text: [
+            "You did three small tasks, got ₹200 and left before it cost you anything. Priya's thirty happy members don't seem to miss you, possibly because most of them are Priya.",
+            "You can report the number at cybercrime.gov.in, so that others are warned."
+          ] },
+        { id: "free-only", label: "Keep doing the free tasks, but never deposit", best: false,
+          title: "The free tasks run out",
+          text: [
+            "It sounds clever. But soon there are only \"premium\" tasks, a friendly mentor who messages every hour, and a group full of people showing off their earnings.",
+            "They do this all day, and they're good at it. The safest time to leave is now."
+          ] }
+      ],
+      trickButton: "See the trick they used",
+      trick: {
+        title: "The trick: pay you a little, then ask for a lot",
+        intro: "Somebody, somewhere, urgently needs strangers to like videos. Nobody asks why.",
+        points: [
+          ["Early reward", "A small real payment makes the next promise easy to believe."],
+          ["Fake crowd", "The people celebrating in the group are usually part of the act."],
+          ["Money stuck inside", "Once you've paid, paying a bit more feels like the way to get it back. It isn't."]
+        ],
+        fact: "The Home Ministry has described this pattern: small payments for tasks like video likes, then requests to invest more. It said the targets are mostly retired people, women and young people looking for work."
+      },
+      rule: "A real job pays you. It never asks you to pay first.",
+      ruleNote: "A deposit, a fee or a tax before you get your own earnings means it's time to leave.",
+      sources: [["Government action on task-based job fraud (PIB)", "https://pib.gov.in/PressReleasePage.aspx?PRID=1982936"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "rent-account", category: "jobs", ready: true,
+      title: "Rent out your bank account",
+      teaser: "No work at all. Just let a company use your account and keep 5%.",
+      scene: {
+        type: "message", label: "Chat", heading: "Money for doing nothing",
+        setup: "A message offers you a monthly income. The job description is surprisingly short.",
+        lines: [
+          ["Global Payments Team", "Earn from home! Our company will receive payments in your bank account. You keep 5%. No work needed."],
+          ["me", "Is this legal?"],
+          ["Global Payments Team", "100% legal. Thousands of people do it."],
+          ["Global Payments Team", "Please send a photo of your passbook and your debit card to begin."]
+        ]
+      },
+      choices: [
+        { id: "new-account", label: "Open a separate, empty account for them to use", best: false,
+          title: "Your savings are safe. You may not be",
+          text: [
+            "Keeping your savings apart sounds careful. But the new account is still in your name, so whatever passes through it leads back to you.",
+            "The risk here isn't only losing money. It's having to explain someone else's."
+          ] },
+        { id: "agree", label: "Agree. My account is mostly empty anyway", best: false,
+          title: "The money belongs to someone else",
+          text: [
+            "Large amounts come in and go out. They may well be stolen from people who fell for scams like the ones in this app.",
+            "When the bank or the police follow the money, they find your name, not theirs. Your account can be frozen, and you could face legal trouble even if you didn't know.",
+            "If you've already done this for real, tell your bank immediately and call 1930. Stop using the account for them, and keep every message."
+          ] },
+        { id: "refuse", label: "Say no and block them", best: true,
+          title: "A very short career in global payments",
+          text: [
+            "You block the number. A real company has its own bank account. That's rather the point of being a company.",
+            "Tell the young people at home about this one too, because students are often looking for easy income."
+          ] }
+      ],
+      trickButton: "See the trick they used",
+      trick: {
+        title: "The trick: use your good name",
+        intro: "They don't want your money this time. They want your clean bank account.",
+        points: [
+          ["Money for nothing", "If there's no work, ask yourself what they're really paying for."],
+          ["\"100% legal\"", "Honest jobs rarely need to announce this."],
+          ["Hiding behind you", "Your account hides where the money came from and who took it."]
+        ],
+        fact: "RBI tells people not to let others use their account to move money, and warns that such offers could land you in jail."
+      },
+      rule: "Your bank account is only for your own money.",
+      ruleNote: "Don't lend it, rent it out or open one for anybody else.",
+      sources: [["RBI Kehta Hai: money mules", "https://website.rbi.org.in/web/rbi/rbi-kehta-hai/money-mule"]],
+      checked: "26 December 2026"
+    },
+    /* ---------- tricky stories: shown on their own page ----------
+       "turns" are extra rounds. A choice with turn:"x" leads there
+       instead of straight to an ending. */
+    {
+      id: "late-refund", level: "tricky", category: "parcel", ready: true,
+      title: "The refund you were waiting for",
+      teaser: "She knows your order, the amount and the date. She even warns you about scams.",
+      scene: {
+        type: "call", heading: "Your phone is ringing",
+        setup: "Your new kettle arrived cracked, and the refund is late. This morning you complained on Mango Mart's public page. Now your phone rings.",
+        caller: "Unknown number", status: "Incoming call", answer: "Answer the call", onCall: "Phone call",
+        liveHeading: "\"I'm sorry about your refund\"",
+        narration: "She is calm, polite and in no hurry at all.",
+        lines: [
+          ["Neha, customer support", "I'm calling from Mango Mart about your kettle. I'm very sorry for the delay."],
+          ["me", "Finally! It's been two weeks."],
+          ["Neha, customer support", "I understand. Please never share your OTP or PIN with anyone, not even with me."],
+          ["Neha, customer support", "I only need you to fill in a short refund form. Shall I send it?"]
+        ]
+      },
+      choices: [
+        { id: "ask-details", label: "Ask for details that only Mango Mart would know", best: false, turn: "details" },
+        { id: "from-email", label: "Ask her to send the form from Mango Mart's email address", best: false,
+          title: "The email looks perfect",
+          text: [
+            "It arrives in a minute, with the shop's name, colours and a very sincere apology. But the name shown on an email can be faked, and the address is one letter off.",
+            "The form asks for your card details \"to process the refund\". You were careful, but she was the one who chose what proof to show you."
+          ] },
+        { id: "in-app", label: "Ask her to message me inside the Mango Mart app", best: true,
+          title: "Neha goes very quiet",
+          text: [
+            "\"Our app is under maintenance,\" she says. You open it. It's working fine, and it says your refund is due on Thursday.",
+            "A scammer can call you, email you and sound lovely. What she can't do is appear inside the shop's own app. You picked a door that only the real shop could walk through."
+          ] }
+      ],
+      turns: {
+        details: {
+          heading: "She knows everything",
+          lines: [
+            ["Neha, customer support", "Of course. A steel kettle, ordered on 3 December, for ₹1,899. It arrived with a crack near the handle."],
+            ["me", "Yes, that's right."],
+            ["Neha, customer support", "It's good that you check. Shall I send the form now?"]
+          ],
+          choices: [
+            { id: "fill-form", label: "Fill in the form, but stop if it asks for a PIN", best: false,
+              title: "It never asks for a PIN",
+              text: [
+                "It asks for your card number, the expiry date and the three digits on the back. Then you get an OTP for a \"₹1 check\", and the form has a box for that too.",
+                "You were watching for one danger, and she walked around it. Even the warning about OTPs was there to make you trust her.",
+                "If this happens for real, ask your bank to block the card, then call 1930."
+              ] },
+            { id: "staff-id", label: "Ask for her staff ID and a number to call back", best: false,
+              title: "She gives you both, gladly",
+              text: [
+                "Staff ID MM-2291. You call the number, and a recorded voice says, \"Welcome to Mango Mart.\" It's her colleague at the next desk.",
+                "Asking was sensible. But if the caller supplies the proof, she can make the proof."
+              ] },
+            { id: "wait", label: "Thank her, and wait for the refund in the app", best: false,
+              title: "Safe, and a little lucky",
+              text: [
+                "The refund arrives on Thursday, as the app said it would. You didn't need the form at all.",
+                "So how did she know so much? You had written it all in your public complaint: the kettle, the date, the price and the crack. Knowing details about you doesn't prove who someone is.",
+                "There was an even stronger move at the start. Want to rewind and find it?"
+              ] }
+          ]
+        }
+      },
+      trickButton: "See the trick she used",
+      trick: {
+        title: "The trick: help you with a real problem",
+        intro: "She didn't invent a problem. She read about yours.",
+        points: [
+          ["Public details", "She learned everything from your complaint. It felt like inside knowledge, but anyone could read it."],
+          ["Safety advice", "Warning you about OTPs made her sound like one of the good people."],
+          ["Good timing", "You were hoping for this call, so you wanted it to be real."]
+        ],
+        fact: "Security researchers have found scammers watching social media for complaints in India, then calling people while pretending to be customer support and sending them forms."
+      },
+      rule: "Knowing your details doesn't prove who's calling.",
+      ruleNote: "Continue only inside the shop's own app or website, which you open yourself. Leave order and phone numbers out of public complaints.",
+      sources: [["How scammers watch for complaints (Cyble)", "https://cyble.com/blog/new-wave-of-finacial-fraud-scammers-monitoring-social-media-complaints/"]],
+      checked: "26 December 2026"
+    },
+    {
+      id: "card-alert", level: "tricky", category: "bank", ready: true,
+      title: "The bank that calls at dinner",
+      teaser: "Did you just spend ₹18,400 in Jaipur? You're nowhere near Jaipur.",
+      scene: {
+        type: "call", heading: "Your phone is ringing",
+        setup: "You're having dinner at home. The number on the screen starts with 1600.",
+        caller: "A number starting with 1600", status: "Incoming call", answer: "Answer the call", onCall: "Phone call",
+        liveHeading: "\"Did you make this payment?\"",
+        narration: "It's a woman from the card safety team. She sounds as if she's done this a hundred times today.",
+        lines: [
+          ["Nimbu Bank", "We noticed a payment of ₹18,400 on your card at a shop in Jaipur. Was this you?"],
+          ["me", "No! I'm at home, in the middle of dinner."],
+          ["Nimbu Bank", "Then I suggest we block the card. I don't need your card number, PIN or OTP."],
+          ["Nimbu Bank", "If you'd rather check first, please call the number on the back of your card."]
+        ]
+      },
+      choices: [
+        { id: "cut-ignore", label: "Cut the call and finish dinner. Banks don't call like this", best: false,
+          title: "This one was real",
+          text: [
+            "Somebody in Jaipur really was using your card. While you finished your dal, they bought another phone.",
+            "Cutting the call was perfectly all right. Stopping there was the problem. When money may be moving, always follow up with your bank yourself."
+          ] },
+        { id: "call-card", label: "Say I'll check, then call the number on my card", best: true,
+          title: "The card is blocked in five minutes",
+          text: [
+            "The bank confirms the Jaipur payment, blocks the card and starts a complaint. The first caller was genuine, and she wasn't offended at all.",
+            "This works both ways. If the call is real, you lose five minutes. If it's fake, you lose nothing. You don't even have to guess which one it is."
+          ] },
+        { id: "block-now", label: "Agree and let her block it. She asked for nothing secret", best: false,
+          title: "It worked, this time",
+          text: [
+            "She was genuine, so the card is blocked and all is well. You also noticed the right thing, which is that she didn't ask for any secrets.",
+            "But a scammer can start exactly the same way and ask for \"just one code\" three minutes later, when you're relaxed. Calling back yourself removes the guesswork."
+          ] }
+      ],
+      trickButton: "See why it was real",
+      trick: {
+        title: "No trick this time",
+        intro: "It had bad news, a hurry and a stranger on the phone. It was still genuine.",
+        points: [
+          ["The number", "Indian banks have been told to use numbers starting with 1600 for service calls."],
+          ["No secrets", "She didn't want your card number, PIN or OTP."],
+          ["She invited you to check", "She pointed you to your own card. A scammer usually tries to keep you on the line."]
+        ],
+        fact: "TRAI set 1 January 2026 as the date for commercial banks to move service calls to the 1600 series. It's a good sign, but SBI still advises checking callers through the bank's official channels."
+      },
+      rule: "Don't just cut the call. Ring your bank yourself.",
+      ruleNote: "You may not be able to call a 1600 number back, so use the number on your card or in your bank's app.",
+      sources: [
+        ["TRAI's 1600 deadline for banks (Business Standard)", "https://www.business-standard.com/amp/industry/news/trai-directs-bfsi-use-1600-number-series-2026-125111900941_1.html"],
+        ["SBI on 1600 calls (Outlook Money)", "https://www.outlookmoney.com/news/jumped-deposit-scam-sbi-cautions-upi-users-about-fraud-risks"]
+      ],
+      checked: "26 December 2026"
+    },
+    {
+      id: "new-number", level: "tricky", category: "arrest", ready: true,
+      title: "Ananya's new number",
+      teaser: "Your niece has dropped her phone and is using another number.",
+      scene: {
+        type: "message", label: "Chat", heading: "A message from a new number",
+        setup: "Your niece lives in another city. On Sunday afternoon, a new number sends you a message.",
+        lines: [
+          ["New number", "Hi! Dropped my phone and the screen is gone. This is my number for now."],
+          ["me", "Ananya?"],
+          ["New number", "Yes! Who else would be this clumsy? How is your knee now?"],
+          ["me", "Much better. You remembered!"],
+          ["New number", "Of course. By the way, my bank app won't work on this phone. Could you pay the repair shop ₹6,500? I'll send it back tonight."]
+        ]
+      },
+      choices: [
+        { id: "old-number", label: "Ring her old number, although she says it's broken", best: true,
+          title: "The broken phone rings",
+          text: [
+            "\"Hello?\" says Ananya, on her perfectly good phone. She hasn't dropped anything today, which is unusual for her.",
+            "It felt pointless to call a broken phone. That's exactly why the story had a broken phone in it. If nobody had answered, her parents would have been the next call."
+          ] },
+        { id: "secret-question", label: "Ask something only she would know, like our dog's name", best: false, turn: "question" },
+        { id: "voice-note", label: "Ask her for a voice message first", best: false,
+          title: "Four noisy seconds",
+          text: [
+            "You get a short clip: traffic, wind and \"Hi, it's me, I'm in an auto!\" It sounds like her. More or less.",
+            "A short clip can come from an old video, and voices can be copied by computer. The proof has to come from a place the stranger doesn't control, such as her own number."
+          ] }
+      ],
+      turns: {
+        question: {
+          heading: "She gets it right",
+          lines: [
+            ["me", "Quick test. What's our dog's name?"],
+            ["New number", "Haha, are you checking on me? Bruno, of course. Give him a biscuit from me."],
+            ["New number", "The shop closes at 6. No problem if you can't, I'll ask someone else."]
+          ],
+          choices: [
+            { id: "send-her", label: "Right answer. Send her the ₹6,500", best: false,
+              title: "Bruno is famous",
+              text: [
+                "Bruno's name is under eleven photos on your own social media page. So is the news about your knee.",
+                "You asked a good question. It just had a public answer. Our lives are more visible than we think, and that isn't your fault.",
+                "If this happens for real, call 1930 and your bank straight away."
+              ] },
+            { id: "pay-shop", label: "Pay the repair shop directly, so it can't go wrong", best: false,
+              title: "The shop is also the scammer",
+              text: [
+                "She sends the shop's UPI ID, and you pay it. It feels safer, because the money isn't going to a stranger who says she's Ananya. It's going to a stranger who says he's a shop.",
+                "Changing who you pay doesn't help when the same person gave you both names."
+              ] },
+            { id: "ask-parents", label: "Ask her parents if they've heard about the phone", best: false,
+              title: "\"What broken phone?\"",
+              text: [
+                "Her mother spoke to her an hour ago, on her usual number. The money stays with you. Well done, that's a safe way out.",
+                "There was a quicker one at the start, though. Want to rewind and find it?"
+              ] }
+          ]
+        }
+      },
+      trickButton: "See the trick they used",
+      trick: {
+        title: "The trick: let you fill in the blanks",
+        intro: "Read the chat again. The stranger never said the name Ananya. You did.",
+        points: [
+          ["You gave the name", "\"Hi, it's me\" goes to hundreds of people. Someone always replies with a name."],
+          ["Small talk", "Asking about your knee came first, so the money came from a friend and not a stranger."],
+          ["No pressure", "\"No problem if you can't\" makes it feel safe. A good scammer doesn't always rush."]
+        ],
+        fact: "Police in several countries have described this scam: a message from a new number, a lost or broken phone, then a request for money. Their advice is to call the person on the number you already have."
+      },
+      rule: "New number? Ring the old one before you believe it.",
+      ruleNote: "If the old number doesn't work, call someone who lives with them or saw them recently.",
+      sources: [
+        ["Family impersonation scam (Police, Northern Ireland)", "https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/whatsapp-family-impersonation-scam"],
+        ["Fake accounts of relatives (Telangana Today)", "https://telanganatoday.com/cyber-crooks-target-nris-with-whatsapp-bait"]
+      ],
+      checked: "26 December 2026"
+    },
+    {
+      id: "old-account", level: "tricky", category: "bank", ready: true,
+      title: "The forgotten ₹86,000",
+      teaser: "A letter says there's money in your late father's old account.",
+      scene: {
+        type: "message", label: "Letter by post", heading: "A letter arrives",
+        setup: "Your father passed away years ago. Today a letter arrives with his name on it.",
+        lines: [["Nimbu Bank, Station Road branch", "An old savings account in the name of your late father has not been used for over 10 years. The balance is about ₹86,000. As his family, you may be able to claim it. Please visit any Nimbu Bank branch with your identity proof and his death certificate. There is no fee."]]
+      },
+      choices: [
+        { id: "helper", label: "Find an agent online who can handle the paperwork", best: false,
+          title: "The money was real. The agent wasn't",
+          text: [
+            "He asks for ₹3,000 to \"open the file\", then ₹5,000 for a stamp, and then copies of everything you own. After that, he's hard to reach.",
+            "The letter was genuine, and it said there was no fee. The scam only started when someone else was invited in."
+          ] },
+        { id: "phone-letter", label: "Call the phone number printed on the letter", best: false,
+          title: "It works, but you asked the letter about the letter",
+          text: [
+            "A real person at the branch answers and explains which papers to bring. This letter was genuine, so no harm done.",
+            "If it had been fake, though, the number would have been fake too. Find the branch's number yourself, or simply walk in."
+          ] },
+        { id: "bin", label: "Throw it away. Free money is always a scam", best: false,
+          title: "₹86,000 in the dustbin",
+          text: [
+            "It's a very good rule, and it's right nearly every time. This was the rare exception, because it wasn't free money. It was your father's.",
+            "The good news is that this kind of money doesn't expire. You can still ask at the bank."
+          ] },
+        { id: "visit", label: "Take it to a branch I find myself, and pay nobody", best: true,
+          title: "A cup of tea and a form",
+          text: [
+            "The bank finds the account and gives you a claim form. There's some paperwork, and one visit becomes three, but the money is real.",
+            "You stayed open to good news and still checked it properly. That's harder than saying no to everything."
+          ] }
+      ],
+      trickButton: "See why it was real",
+      trick: {
+        title: "No trick this time",
+        intro: "Surprise money, a sad memory and a request for documents. It looked terrible, and it was true.",
+        points: [
+          ["No fee", "Fake prizes almost always need a payment first. This asked for nothing."],
+          ["Any branch", "It let you choose where to go, so nobody controlled what you'd find."],
+          ["No deadline", "It didn't rush you or tell you to keep it secret."]
+        ],
+        fact: "Accounts unused for 10 years really are moved to a fund kept by RBI, and the owner or legal heirs can still claim through the bank. RBI's UDGAM website lets you search for such accounts across many banks."
+      },
+      rule: "Good news can be real. Check it yourself, and never pay to receive it.",
+      ruleNote: "You can search on udgam.rbi.org.in, but claims are made through the bank. Type the address yourself.",
+      sources: [
+        ["RBI: questions about UDGAM", "https://www.rbi.org.in/scripts/FAQView.aspx?Id=166"],
+        ["How to claim old deposits (Business Today)", "https://www.businesstoday.in/personal-finance/banking/story/forgot-money-in-an-old-bank-account-heres-how-rbi-helps-you-recover-unclaimed-deposits-even-after-10-years-540286-2026-07-01"]
+      ],
+      checked: "26 December 2026"
+    },
+    {
+      id: "investment-club", level: "tricky", category: "jobs", ready: true,
+      title: "The patient investment club",
+      teaser: "No rush, no pressure, and your friend has already made money.",
+      scene: {
+        type: "message", label: "Group chat", heading: "Suresh adds you to a group",
+        setup: "Suresh is a friend from your morning walk. For two weeks you've only been reading the group's messages. The tips look good, and nobody has asked you for anything.",
+        lines: [
+          ["Suresh", "I put in ₹10,000 last month. It's ₹14,000 now. I took out ₹2,000 to check, and it came to my bank."],
+          ["Professor Iyer", "Welcome! Please don't invest until you're comfortable. Learn first."],
+          ["Professor Iyer", "We are SEBI registered. When you're ready, use our members' trading app."]
+        ]
+      },
+      choices: [
+        { id: "ask-reg", label: "Ask the Professor for his SEBI registration number", best: false, turn: "number" },
+        { id: "own-broker", label: "Enjoy the tips, but invest only through a registered broker I choose", best: true,
+          title: "The Professor is suddenly less patient",
+          text: [
+            "\"Our special shares are only in our app,\" he says. Then he says it again, less politely. You leave the group.",
+            "Later, you gently tell Suresh to try taking out all his money, not just ₹2,000. The app says he must pay a tax first. He calls 1930 that afternoon, and he's glad you said something."
+          ] },
+        { id: "small-test", label: "Put in ₹5,000, and take it out again to test the app", best: false, turn: "withdraw" }
+      ],
+      turns: {
+        number: {
+          heading: "He sends it at once",
+          lines: [
+            ["Professor Iyer", "Certainly, a wise question. Here is our registration number and a photo of the certificate."],
+            ["Suresh", "See? He's very professional."]
+          ],
+          choices: [
+            { id: "search-number", label: "Search for the number on SEBI's website", best: false, 
+              title: "The number is real. He isn't",
+              text: [
+                "The number belongs to a genuine company, so it looks fine at first. Then you notice that the company's phone number, email and website are all different from the Professor's. He copied it.",
+                "Very nicely done, if you compared those details. Finding the number isn't enough. The people behind it must match too.",
+                "There was a simpler move at the start that didn't need any detective work."
+              ] },
+            { id: "trust-cert", label: "Read the certificate carefully, then start small", best: false,
+              title: "A beautiful certificate",
+              text: [
+                "It has a stamp, a signature and an excellent border. Someone made it on a computer last Tuesday.",
+                "A document sent by the person you're checking can't prove anything. The app he gives you shows profits, but they're only numbers on a screen.",
+                "If this happens for real, stop paying and call 1930."
+              ] }
+          ]
+        },
+        withdraw: {
+          heading: "The test works perfectly",
+          lines: [
+            ["Trading app", "Withdrawal successful: ₹5,600 sent to your bank."],
+            ["me", "It really came!"],
+            ["Professor Iyer", "Good, always test. A special share offer opens on Monday. The minimum is ₹2,00,000, but only if you're comfortable."]
+          ],
+          choices: [
+            { id: "invest-half", label: "Put in ₹1,00,000, so I risk only half", best: false,
+              title: "Half of a lot is still a lot",
+              text: [
+                "The app soon shows ₹1,70,000. When you try to take it out, there's a tax, then a fee, then silence.",
+                "The ₹600 profit was the most expensive money you ever earned. They paid it so that you'd stop testing.",
+                "If this happens for real, don't pay the \"tax\". Call 1930 and your bank."
+              ] },
+            { id: "ask-suresh", label: "Ask Suresh, in person, if he truly trusts them", best: false,
+              title: "Suresh truly does",
+              text: [
+                "He looks you in the eye and says yes, and he means it. He isn't lying. He's been fooled too, and hasn't found out yet.",
+                "An honest friend can pass on a dishonest scheme. Trust him about the walking route, and check the money yourself."
+              ] }
+          ]
+        }
+      },
+      trickButton: "See the trick they used",
+      trick: {
+        title: "The trick: patience, and a friend you trust",
+        intro: "Every warning sign you learnt was missing: no hurry, no threats and no secrets. That was the plan.",
+        points: [
+          ["A real friend", "Suresh believes it, so he's more convincing than any scammer."],
+          ["A test you can pass", "Small withdrawals work because they're cheaper than losing your trust."],
+          ["Borrowed licence", "A real registration number can be copied by anyone who can type."]
+        ],
+        fact: "SEBI has warned about chat groups that pretend to be registered firms, with fake trading apps showing made-up profits. It says to check registrations on its website and use only the genuine apps of registered firms."
+      },
+      rule: "Choose the broker yourself. Never invest through a group's own app.",
+      ruleNote: "Start from SEBI's website (sebi.gov.in), not from a link, an app or a number that the group gives you.",
+      sources: [
+        ["SEBI's warning on fake groups (Moneylife)", "https://www.moneylife.in/article/sebi-warns-against-fraudsters-impersonating-registered-intermediaries-on-whatsapp-telegram-groups/82258.html"],
+        ["SEBI's advice to investors (PDF)", "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2025/1762429172296.pdf"]
+      ],
+      checked: "26 December 2026"
+    }
+  ]
+}
+};
+
+/* ============================================================
+   3. THE APP: no need to touch this to change words or stories
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show = s => esc(String(s).replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’"));
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => k in o ? o[k] : m);
+
+/* saved on this device only; falls back to memory if blocked */
+const mem = {}; 
+const store = {
+  get(k){ try { const v = localStorage.getItem("scam-practice-" + k); if (v !== null) return JSON.parse(v); } catch(e){} return k in mem ? mem[k] : null; },
+  set(k, v){ mem[k] = v; try { localStorage.setItem("scam-practice-" + k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  del(k){ delete mem[k]; try { localStorage.removeItem("scam-practice-" + k); } catch(e){} }
+};
+
+const ready = Object.keys(LANGS).filter(l => LANGS[l].complete && CONTENT[l]);
+let lang = ready.includes(store.get("lang")) ? store.get("lang") : CONFIG.defaultLang;
+let size = [0,1,2].includes(store.get("size")) ? store.get("size") : 0;
+const C = () => CONTENT[lang];
+const U = () => C().ui;
+
+const I = {
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+  share:'<path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/>', person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', next:'<path d="M9 5l7 7-7 7"/>', rewind:'<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/>'
+};
+const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const go = (route, text, cls = "main", ic = "") => `<button class="btn ${cls}" data-go="${esc(route)}">${ic ? icon(ic) : ""}<span>${show(text)}</span></button>`;
+const tel = (num, text, cls) => `<a class="btn ${cls}" href="tel:${esc(num)}">${icon("phone")}<span>${show(text)}</span></a>`;
+const paras = a => a.map(t => `<p>${show(t)}</p>`).join("");
+const h1 = t => `<h1 tabindex="-1" data-focus>${show(t)}</h1>`;
+const link = () => CONFIG.appUrl || (/^https?:$/.test(location.protocol) ? location.origin + location.pathname : "");
+const waLink = t => "https://wa.me/?text=" + encodeURIComponent(t.trim());
+const row = (title, sub, attr, done) => { const el = attr.startsWith("href") ? "a" : "button";
+  return `<${el} class="row" ${attr}><span><strong>${show(title)}</strong>${sub ? `<small>${show(sub)}</small>` : ""}${done ? `<b class="done">${icon("check")}${show(U().done)}</b>` : ""}</span>${icon("next")}</${el}>`; };
+const wa = (text, label) => `<a class="btn plain" target="_blank" rel="noopener" href="${waLink(text)}">${icon("share")}<span>${show(label)}</span></a>`;
+const family = () => store.get("family");
+const finished = () => { const d = store.get("done"); return Array.isArray(d) ? d : []; };
+const progress = list => { const n = list.filter(s => finished().includes(s.id)).length; return n ? fill(U().doneCount, {n, total: list.length}) : ""; };
+const count = list => { const t = progress(list); return t ? `<p class="count">${show(t)}</p>` : ""; };
+const storyRow = s => row(s.title, s.teaser, `data-go="story/${s.id}/1"`, finished().includes(s.id));
+const tricky = () => C().stories.filter(s => s.ready && s.level === "tricky");
+const familyBtn = () => { const f = family(); return f ? tel(f.number, fill(U().callName, {name: f.name}), "plain") : go("family", U().family, "plain", "phone"); };
+
+
+/* ---------- screens: each returns {html, title} ---------- */
+const screens = {
+  home(){
+    const u = U();
+    const f = family();
+    return { title: CONFIG.appName, html: `
+      <div class="home"><section class="hero">
+        <h1 tabindex="-1" data-focus>${show(u.pitch)}</h1><p class="lead">${show(fill(u.homeLead, {n: C().stories.filter(x => x.ready).length}))}</p>
+        ${go("stories", u.start)}
+      </section><div class="side">
+      <section class="panel urgent"><h2>${show(u.urgentTitle)}</h2>
+        ${row(u.now, u.nowSub, `data-go="now"`)}${row(u.scammed, u.scammedSub, `data-go="help"`)}</section>
+      <section class="panel"><h2>${show(u.moreTitle)}</h2>
+        ${f ? row(fill(u.callName, {name: f.name}), f.number, `href="tel:${esc(f.number)}"`) + row(u.changeFamily, "", `data-go="family"`) : row(u.family, u.familySub, `data-go="family"`)}
+        ${row(u.rulesRow, fill(u.rulesSub, {n: C().stories.filter(x => x.ready).length}), `data-go="rules"`)}
+        ${row(u.share, u.shareSub, `href="${waLink(fill(u.shareText, {app: CONFIG.appName, url: link()}))}" target="_blank" rel="noopener"`)}</section>
+      ${ready.length > 1 ? `<div class="stack" role="group" aria-label="${show(u.language)}">${ready.map(l => `<button class="btn plain" data-lang="${l}" lang="${l}" aria-pressed="${l===lang}">${show(LANGS[l].label)}${l===lang?" ✓":""}</button>`).join("")}</div>` : ""}
+      </div></div>` };
+  },
+  stories(){
+    const u = U(), c = C();
+    return { title: u.hubTitle, html: `${h1(u.hubTitle)}<p class="lead">${show(u.hubLead)}</p>${count(c.stories.filter(s => s.ready && !s.level))}
+      <section class="group"><h2>${show(u.trickyHead)}</h2><div class="panel">${row(u.trickyTitle, fill(u.trickySub, {n: tricky().length}), `data-go="tricky"`)}</div></section>
+      ${Object.keys(c.categories).map(k => { const list = c.stories.filter(s => s.ready && !s.level && s.category === k);
+        return list.length ? `<section class="group"><h2>${show(c.categories[k])}</h2><div class="panel">${list.map(storyRow).join("")}</div></section>` : ""; }).join("")}
+      ${c.stories.some(s => !s.ready) ? `<h2>${show(u.soonTitle)}</h2><ul class="rows soon">${c.stories.filter(s => !s.ready).map(s => `<li><span>${show(s.title || c.categories[s.category])}</span><strong>${show(u.soon)}</strong></li>`).join("")}</ul>` : ""}
+      ${finished().length ? `<button class="link" id="clearticks">${show(u.clearTicks)}</button>` : ""}` };
+  },
+  rules(){
+    const r = C().rules, all = C().stories.filter(s => s.ready), cats = C().categories;
+    return { title: r.title, html: `<div class="noprint stack">${h1(r.title)}<p class="lead">${show(r.lead)}</p>
+        <button class="btn main" id="printit"><span>${show(r.print)}</span></button><p class="lead">${show(r.noPrint)}</p></div>
+      <article class="sheet"><h2 class="sheet-title">${show(r.sheetTitle)}</h2>
+        <div class="cols">${Object.keys(cats).map(k => { const l = all.filter(s => s.category === k);
+          return l.length ? `<section><h3>${show(cats[k])}</h3><ul>${l.map(s => `<li>${show(s.rule)}</li>`).join("")}</ul></section>` : ""; }).join("")}</div>
+        <div class="sheet-help"><strong>${show(r.helpTitle)}</strong><p>${show(r.help)}</p></div>
+        <p class="sheet-family"><span>${show(r.family)}</span><i></i></p><p class="sheet-name">${show(CONFIG.appName)}</p></article>` };
+  },
+  tricky(){
+    const u = U();
+    return { title: u.trickyTitle, html: `${h1(u.trickyTitle)}<p class="lead">${show(u.trickyLead)}</p>${count(tricky())}
+      <div class="panel">${tricky().map(storyRow).join("")}</div>
+      ${go("stories", u.another, "plain")}` };
+  },
+  now(){
+    const n = C().now;
+    return { title: n.title, html: `${h1(n.title)}<p>${show(n.lead)}</p>
+      <ol class="steps">${n.steps.map((s, i) => `<li><div><h2>${show(s[0])}</h2><p>${show(s[1])}</p>${i === 2 ? familyBtn() : ""}</div></li>`).join("")}</ol>
+      ${go("help", n.paid, "clay")}<p class="note">${show(n.unsure)}</p>` };
+  },
+  help(){
+    const h = C().help;
+    const extra = { helpline: tel(CONFIG.helpline, fill(h.callHelpline, {n: CONFIG.helpline}), "clay"),
+      report: `<a class="btn plain" href="${esc(CONFIG.reportUrl)}" target="_blank" rel="noopener">${show(h.openReport)}</a>` };
+    return { title: h.title, html: `${h1(h.title)}<p>${show(h.lead)}</p>
+      <ol class="steps">${h.steps.map(s => `<li><div><h2>${show(s[0])}</h2><p>${show(s[1])}</p>${extra[s[2]] || ""}</div></li>`).join("")}</ol>
+      <p class="warn">${show(h.recover)}</p>${familyBtn()}` };
+  },
+  family(){
+    const f = C().family, v = family();
+    return { title: f.title, html: `${h1(f.title)}<p class="lead">${show(f.lead)}</p>
+      ${v ? tel(v.number, fill(f.call, {name: v.name}), "main") : ""}
+      <form class="stack" id="fam" novalidate>
+        <div><label for="fn">${show(f.name)}</label><input id="fn" maxlength="30" autocomplete="off" value="${v ? esc(v.name) : ""}"></div>
+        <div><label for="fp">${show(f.number)}</label><input id="fp" type="tel" inputmode="tel" maxlength="20" autocomplete="off" value="${v ? esc(v.number) : ""}"></div>
+        <p class="err" id="ferr" role="alert"></p>
+        <button class="btn ${v ? "plain" : "main"}">${show(f.save)}</button></form>
+      ${v ? `<button class="link" id="fdel">${show(f.remove)}</button>` : ""}
+      <p class="note">${show(f.privacy)}</p>` };
+  },
+  story(id, step, arg){
+    const u = U(), s = C().stories.find(x => x.id === id && x.ready);
+    step = +step;
+    if (!s || !(step >= 1 && step <= 5)) return screens.stories();
+    const turns = s.turns || {}, hard = s.level === "tricky";
+    const from = Object.keys(turns).find(k => turns[k].choices.some(c => c.id === arg)) || "";
+    const pick = [...s.choices, ...Object.values(turns).flatMap(t => t.choices)].find(c => c.id === arg && !c.turn);
+    if (step === 3 && !pick) step = 2;
+    const base = `story/${id}/`, tail = pick ? "/" + pick.id : "";
+    const order = C().stories.filter(x => x.ready && x.level === s.level), after = order[order.indexOf(s) + 1];
+    const chat = lines => `<ul class="talk">${lines.map(l => `<li class="${l[0]==="me"?"me":""}"><b>${show(l[0]==="me" ? u.you : l[0])}</b>${show(l[1])}</li>`).join("")}</ul>`;
+    const options = list => `<div class="stack">${list.map(c => go(base + (c.turn ? "2/" + c.turn : "3/" + c.id), c.label, "choice")).join("")}</div>`;
+    let body;
+    if (step === 1){
+      const sc = s.scene;
+      const talk = chat(sc.lines);
+      if (sc.type === "call" && arg !== "live"){
+        body = `${h1(sc.heading)}<p>${show(sc.setup)}</p><section class="call"><header><span>${show(sc.status)}</span><span class="tag">${show(u.practice)}</span></header>
+          <p class="caller">${show(sc.caller)}</p></section>
+          ${go(base + "1/live", sc.answer, "main", "phone")}`;
+      } else {
+        const call = sc.type === "call";
+        body = `${h1(call ? sc.liveHeading : sc.heading)}<p>${show(call ? sc.narration : sc.setup)}</p>
+          <section class="call"><header><span>${show(call ? sc.onCall : sc.label)}</span><span class="tag">${show(u.practice)}</span></header>${talk}</section>
+          ${go(base + "2", u.next)}`;
+      }
+    } else if (step === 2){
+const t = turns[arg];
+      body = t ? `${h1(t.heading)}<section class="call"><header><span>${show(s.scene.onCall || s.scene.label)}</span><span class="tag">${show(u.practice)}</span></header>${chat(t.lines)}</section><h2>${show(u.choiceTitle)}</h2>${options(t.choices)}`
+        : `${h1(u.choiceTitle)}<p class="lead">${show(u.choiceLead)}</p>${options(s.choices)}`;
+    } else if (step === 3){
+      const t = cls => go(base + "4" + tail, s.trickButton, cls);
+      const r = (txt, cls) => `<button class="btn ${cls}" data-rewind="${base}2${from ? "/" + from : ""}">${icon("rewind")}<span>${show(txt)}</span></button>`;
+      body = `${h1(pick.title)}${paras(pick.text)}<div class="stack">${pick.best ? t("main") + r(u.other, "plain") : r(u.rewind, "main") + (from ? `<button class="btn plain" data-rewind="${base}2">${show(u.restart)}</button>` : "") + t("plain")}</div>`;
+    } else if (step === 4){
+      const t = s.trick;
+      body = `${h1(t.title)}<p>${show(t.intro)}</p><ul class="rows">${t.points.map(p => `<li><h2>${show(p[0])}</h2><p>${show(p[1])}</p></li>`).join("")}</ul>
+        <p class="note">${show(t.fact)}</p>${go(base + "5" + tail, u.toRule)}`;
+    } else {
+      body = `<p class="lead">${show(u.toRule)}</p><h1 class="rule" tabindex="-1" data-focus>${show(s.rule)}</h1><p>${show(s.ruleNote)}</p>
+        <div class="stack">${after ? go("story/" + after.id + "/1", u.nextStory) + go(hard ? "tricky" : "stories", hard ? u.allTricky : u.another, "plain") : hard ? go("stories", u.another) : go("tricky", u.toTricky) + go("stories", u.another, "plain")}${wa(fill(u.shareRule, {rule: s.rule, app: CONFIG.appName, url: link()}), u.shareRuleBtn)}</div>
+        <div class="src"><h2>${show(u.sources)}</h2>${s.sources.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${show(x[0])}</a><br>`).join("")}<p class="lead">${show(fill(u.checked, {date: s.checked}))}</p></div>`;
+    }
+    return { title: s.title, html: `<div class="prog"><p>${show(fill(u.stepOf, {n: step}))}</p><div aria-hidden="true"><i style="width:${step * 20}%"></i></div></div>
+      ${body}<div class="foot">${go("now", u.now, "quiet")}</div>` };
+  }
+};
+
+/* ---------- moving around: the phone's Back button works ---------- */
+let route = "home", trail = [], useHistory = true;
+const known = r => screens[r.split("/")[0]] ? r : "home";
+function put(r, replace){
+  const st = { r, prev: replace ? (history.state || {}).prev : route };
+  try { history[replace ? "replaceState" : "pushState"](st, "", "#" + r); }
+  catch(e){ useHistory = false; if (!replace) trail.push(route); }
+}
+function visit(r){ r = known(r); if (r === route) return; if (useHistory) put(r); else trail.push(route); route = r; render(true); }
+function back(){ if (useHistory) history.back(); else { route = trail.pop() || "home"; render(true); } }
+function rewind(r){ const prev = useHistory ? (history.state || {}).prev : trail[trail.length - 1]; prev === r ? back() : visit(r); }
+addEventListener("popstate", () => { route = known(decodeURIComponent(location.hash.slice(1)) || "home"); render(true); });
+
+function render(moved){
+  const u = U(), [n, ...a] = route.split("/"), s = screens[n](...a);
+  /* reaching the last step earns a tick */
+  if (n === "story" && a[1] === "5" && C().stories.some(x => x.id === a[0]) && !finished().includes(a[0])) store.set("done", [...finished(), a[0]]);
+  document.documentElement.lang = lang; document.documentElement.dataset.size = size;
+  $("#foot").textContent = u.footer; document.body.dataset.page = n;
+  document.title = n === "home" ? CONFIG.appName : s.title + " | " + CONFIG.appName;
+  $("#bar").innerHTML = `<div class="nav">${n === "home" ? `<span class="name">${show(CONFIG.appName)}</span>` : `<button data-back>${show(u.back)}</button><button data-go="home">${show(u.home)}</button>`}</div>
+    <div class="sizes" role="group" aria-label="${show(u.textSize)}">${["A","A+","A++"].map((t, i) => `<button data-size="${i}" aria-pressed="${i===size}" aria-label="${show(u.sizeNames[i])}">${t}</button>`).join("")}</div>`;
+  $("#app").innerHTML = `<div class="screen">${s.html}</div>`;
+  if (moved){ scrollTo(0, 0); const f = $("[data-focus]"); if (f) f.focus({preventScroll: true}); }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.go) visit(d.go);
+  else if ("back" in d) back();
+  else if (d.rewind) rewind(d.rewind);
+  else if (d.size){ size = +d.size; store.set("size", size); document.documentElement.dataset.size = size;
+    document.querySelectorAll("[data-size]").forEach(x => x.tagName === "BUTTON" && x.setAttribute("aria-pressed", +x.dataset.size === size)); }
+  else if (d.lang){ lang = d.lang; store.set("lang", lang); render(true); }
+  else if (b.id === "clearticks"){ store.del("done"); render(true); }
+  else if (b.id === "printit") window.print();
+  else if (b.id === "fdel"){ store.del("family"); render(true); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = C().family, name = $("#fn").value.trim(), num = $("#fp").value.replace(/[\s()-]/g, "");
+  const bad = !name ? ["#fn", f.badName] : !/^\+?\d{7,15}$/.test(num) ? ["#fp", f.badNumber] : null;
+  if (bad){ $("#ferr").textContent = bad[1]; $(bad[0]).focus(); return; }
+  const kept = store.set("family", { name, number: num });
+  render(true); if (!kept) $("#ferr").textContent = f.noSave;
+});
+
+/* start: always keep Home underneath, so Back never leaves mid-story */
+(function(){
+  const want = known(decodeURIComponent(location.hash.slice(1)) || "home");
+  if (history.state && history.state.r === want) route = want;
+  else { put("home", true); if (want !== "home"){ if (useHistory) put(want); else trail.push("home"); route = want; } }
+  render(false);
+})();
+</script>
+</body>
+</html>
